@@ -1,0 +1,31 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Config:etc/system_file.xsd">
+    <system>
+        <!-- Shared parent tab, also declared by sibling modules (e.g. TVTCommerce_TopBar) —
+             Magento merges <tab> nodes with the same id, so this doesn't create a duplicate. -->
+        <tab id="tvtcommerce" translate="label" sortOrder="200">
+            <label>TVTCommerce</label>
+        </tab>
+
+        <section id="tvtcommerce_sizeguide" translate="label" type="text" sortOrder="140"
+                 showInDefault="1" showInWebsite="1" showInStore="0">
+            <class>separator-top</class>
+            <label>Size Guide</label>
+            <tab>tvtcommerce</tab>
+            <resource>TVTCommerce_SizeGuide::config</resource>
+
+            <group id="general" translate="label" type="text" sortOrder="10"
+                   showInDefault="1" showInWebsite="1" showInStore="0">
+                <label>General Settings</label>
+                <field id="enabled" translate="label" type="select" sortOrder="10"
+                       showInDefault="1" showInWebsite="1" showInStore="0">
+                    <label>Enable</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    <comment>Shows/hides the Size Guide link on the product page. Website scope: can be
+                        turned off for one website without affecting others.</comment>
+                </field>
+            </group>
+        </section>
+    </system>
+</config>

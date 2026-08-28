@@ -1,0 +1,26 @@
+<?xml version="1.0"?>
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <head>
+        <css src="TVTCommerce_SizeGuide::css/size-guide.css"/>
+    </head>
+    <body>
+        <!--
+            "product.info.options.wrapper" (alias product_options_wrapper) is
+            Magento\Catalog\Block\Product\View, template Magento_Catalog::product/view/options/
+            wrapper.phtml, which calls $block->getChildHtml('', true) — that renders every child
+            block it has, in child-list order, with no per-alias allowlist. Adding this block as
+            a child here, right after "product.info.options" (the actual option <select>/swatch
+            fields), is therefore enough for it to appear on the page; no further layout
+            plumbing (containers, ifconfig, etc.) is required. See vendor/magento/module-catalog/
+            view/frontend/templates/product/view/options/wrapper.phtml.
+        -->
+        <referenceBlock name="product.info.options.wrapper">
+            <block class="TVTCommerce\SizeGuide\Block\Product\SizeGuideLink"
+                   name="tvt_sizeguide.link"
+                   as="tvt_sizeguide_link"
+                   template="TVTCommerce_SizeGuide::product/size_guide_link.phtml"
+                   after="product.info.options"/>
+        </referenceBlock>
+    </body>
+</page>

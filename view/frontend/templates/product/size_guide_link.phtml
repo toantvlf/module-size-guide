@@ -1,0 +1,39 @@
+<?php
+/**
+ * @var \TVTCommerce\SizeGuide\Block\Product\SizeGuideLink $block
+ * @var \Magento\Framework\Escaper $escaper
+ */
+
+$guide = $block->getGuide();
+if ($guide === null) {
+    return;
+}
+
+$modalOptions = [
+    'Magento_Ui/js/modal/modal' => [
+        'type' => 'popup',
+        'modalClass' => 'tvt-sizeguide-modal',
+        'trigger' => '#tvt-sizeguide-trigger',
+        'title' => (string) $guide->getData('title'),
+        'buttons' => [],
+    ],
+];
+?>
+<div class="tvt-sizeguide">
+    <a href="#" id="tvt-sizeguide-trigger" class="action tvt-sizeguide-link" role="button">
+        <?= $escaper->escapeHtml(__('Size Guide')) ?>
+    </a>
+    <div id="tvt-sizeguide-modal-content"
+         class="tvt-sizeguide-modal-content"
+         style="display:none"
+         data-mage-init='<?= $escaper->escapeHtmlAttr((string) json_encode($modalOptions)) ?>'>
+        <?php /*
+            Content is a WYSIWYG field (same element Magento uses for CMS block/page content —
+            see Block/Adminhtml/Guide/Edit/Form.php), rendered raw here, not escaped. This is the
+            same trust model as a CMS block: only admins holding the
+            TVTCommerce_SizeGuide::guide_save ACL resource can write it. See README.md
+            "Trust model for Content" for the full rationale.
+        */ ?>
+        <?= /* @noEscape */ (string) $guide->getData('content') ?>
+    </div>
+</div>

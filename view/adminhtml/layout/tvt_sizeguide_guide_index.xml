@@ -1,0 +1,16 @@
+<?xml version="1.0"?>
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <body>
+        <referenceContainer name="content">
+            <!--
+                No PHP container block needed here. The "Add New Size Guide" button is declared
+                directly in the UI component (view/adminhtml/ui_component/
+                tvt_sizeguide_guide_listing.xml <settings><buttons>) — the modern equivalent of
+                the deprecated Magento\Backend\Block\Widget\Grid\Container pattern, same shape as
+                e.g. Magento_Cms's cms_block_listing.xml in core.
+            -->
+            <uiComponent name="tvt_sizeguide_guide_listing"/>
+        </referenceContainer>
+    </body>
+</page>

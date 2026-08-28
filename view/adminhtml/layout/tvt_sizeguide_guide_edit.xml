@@ -1,0 +1,15 @@
+<?xml version="1.0"?>
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <!-- Loads the TinyMCE bootstrap JS + popup-window CSS the 'editor' form field needs
+         (Magento_Backend::js/bootstrap/editor.js) — same handle Magento_Cms/Magento_Newsletter/
+         TVTCommerce_TopBar update on their own WYSIWYG edit pages. -->
+    <update handle="editor"/>
+    <body>
+        <referenceContainer name="content">
+            <block class="TVTCommerce\SizeGuide\Block\Adminhtml\Guide\Edit" name="tvt_sizeguide_guide_edit">
+                <block class="TVTCommerce\SizeGuide\Block\Adminhtml\Guide\Edit\Form" name="tvt_sizeguide_guide_edit_form" as="form"/>
+            </block>
+        </referenceContainer>
+    </body>
+</page>

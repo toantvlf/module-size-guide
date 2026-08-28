@@ -1,0 +1,37 @@
+<?xml version="1.0"?>
+<schema xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:Setup/Declaration/Schema/etc/schema.xsd">
+    <table name="tvt_sizeguide" resource="default" engine="innodb"
+           comment="TVT Size Guide — admin-authored size charts assignable to one or more categories">
+        <column xsi:type="int" name="guide_id" unsigned="true" nullable="false" identity="true" comment="Guide ID"/>
+        <column xsi:type="varchar" name="title" nullable="false" length="255" comment="Title — shown in the grid and as the modal window title on the storefront"/>
+        <column xsi:type="mediumtext" name="content" nullable="true" comment="Content (WYSIWYG HTML — e.g. a size conversion table), rendered in the storefront modal"/>
+        <column xsi:type="smallint" name="is_active" unsigned="true" nullable="false" default="1" comment="Status (1 Active / 0 Inactive) — inactive guides never show on the storefront even if assigned to a category"/>
+        <column xsi:type="timestamp" name="created_at" nullable="false" default="CURRENT_TIMESTAMP" comment="Created At"/>
+        <column xsi:type="timestamp" name="updated_at" nullable="false" default="CURRENT_TIMESTAMP" on_update="true" comment="Updated At"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="guide_id"/>
+        </constraint>
+        <index referenceId="TVT_SIZEGUIDE_IS_ACTIVE" indexType="btree">
+            <column name="is_active"/>
+        </index>
+    </table>
+    <table name="tvt_sizeguide_category" resource="default" engine="innodb"
+           comment="TVT Size Guide — category assignments. A guide with no rows here is not shown on any product.">
+        <column xsi:type="int" name="guide_id" unsigned="true" nullable="false" comment="Guide ID"/>
+        <column xsi:type="int" name="category_id" unsigned="true" nullable="false" comment="Category ID (catalog_category_entity.entity_id)"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="guide_id"/>
+            <column name="category_id"/>
+        </constraint>
+        <constraint xsi:type="foreign" referenceId="TVT_SIZEGUIDE_CTGR_GUIDE_ID_TVT_SIZEGUIDE_GUIDE_ID"
+                    table="tvt_sizeguide_category" column="guide_id"
+                    referenceTable="tvt_sizeguide" referenceColumn="guide_id" onDelete="CASCADE"/>
+        <constraint xsi:type="foreign" referenceId="TVT_SIZEGUIDE_CTGR_CTGR_ID_CAT_CTGR_ENTT_ENTT_ID"
+                    table="tvt_sizeguide_category" column="category_id"
+                    referenceTable="catalog_category_entity" referenceColumn="entity_id" onDelete="CASCADE"/>
+        <index referenceId="TVT_SIZEGUIDE_CATEGORY_CATEGORY_ID" indexType="btree">
+            <column name="category_id"/>
+        </index>
+    </table>
+</schema>

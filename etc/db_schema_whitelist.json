@@ -1,0 +1,32 @@
+{
+    "tvt_sizeguide": {
+        "column": {
+            "guide_id": true,
+            "title": true,
+            "content": true,
+            "is_active": true,
+            "created_at": true,
+            "updated_at": true
+        },
+        "index": {
+            "TVT_SIZEGUIDE_IS_ACTIVE": true
+        },
+        "constraint": {
+            "PRIMARY": true
+        }
+    },
+    "tvt_sizeguide_category": {
+        "column": {
+            "guide_id": true,
+            "category_id": true
+        },
+        "index": {
+            "TVT_SIZEGUIDE_CATEGORY_CATEGORY_ID": true
+        },
+        "constraint": {
+            "PRIMARY": true,
+            "TVT_SIZEGUIDE_CTGR_GUIDE_ID_TVT_SIZEGUIDE_GUIDE_ID": true,
+            "TVT_SIZEGUIDE_CTGR_CTGR_ID_CAT_CTGR_ENTT_ENTT_ID": true
+        }
+    }
+}

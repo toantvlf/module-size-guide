@@ -1,0 +1,107 @@
+/*
+ * TVTCommerce_SizeGuide — storefront link + modal content styling.
+ *
+ * The modal chrome rules below are scoped to `.tvt-sizeguide-modal` (the
+ * `modalClass` this module's own Block\Product\SizeGuideLink template passes
+ * to Magento_Ui/js/modal/modal — see view/frontend/templates/product/
+ * size_guide_link.phtml) rather than the theme-wide `.modal-popup`
+ * selector, so this never restyles Magento's OTHER modals (login, newsletter,
+ * etc.) site-wide — only this module's own popup.
+ *
+ * #ff5501 matches Luma's own default accent color (the same orange
+ * `.action.primary` buttons and links already use across this theme), so the
+ * trigger/header read as part of the theme rather than a bolted-on widget.
+ */
+.tvt-sizeguide {
+    margin: 10px 0;
+}
+
+.tvt-sizeguide-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+    color: #ff5501;
+    font-weight: 600;
+    text-decoration: none;
+    border-bottom: 1px dashed #ff5501;
+    padding-bottom: 1px;
+}
+
+.tvt-sizeguide-link:hover {
+    color: #e04e00;
+    border-bottom-style: solid;
+}
+
+.tvt-sizeguide-link::before {
+    content: '';
+    width: 16px;
+    height: 16px;
+    flex: 0 0 auto;
+    background: currentColor;
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='2' y='7' width='20' height='10' rx='1'/%3E%3Cpath d='M6 7v3M10 7v5M14 7v3M18 7v5'/%3E%3C/svg%3E") center / contain no-repeat;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='2' y='7' width='20' height='10' rx='1'/%3E%3Cpath d='M6 7v3M10 7v5M14 7v3M18 7v5'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+/* Modal chrome — scoped to this module's own modalClass only. */
+.tvt-sizeguide-modal .modal-header {
+    padding-bottom: 14px;
+    border-bottom: 2px solid #ff5501;
+}
+
+.tvt-sizeguide-modal .modal-title {
+    font-weight: 600;
+    letter-spacing: .01em;
+}
+
+.tvt-sizeguide-modal .modal-inner-wrap {
+    border-radius: 4px;
+    /*
+     * Luma's own .modal-popup .modal-inner-wrap rule is a flat `width: 75%`
+     * with no cap, so a simple 2-column size chart ends up stretched across
+     * most of the viewport on desktop. Cap it to a compact size here; tables
+     * with more columns than fit still get their own horizontal scrollbar
+     * (see .tvt-sizeguide-modal-content below) instead of forcing the whole
+     * modal wider.
+     */
+    width: 92%;
+    max-width: 620px;
+}
+
+.tvt-sizeguide-modal-content {
+    padding-top: 10px;
+    overflow-x: auto;
+}
+
+.tvt-sizeguide-modal-content table {
+    border-collapse: collapse;
+    width: 100%;
+    min-width: 420px;
+    border: 1px solid #e2e2e2;
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.tvt-sizeguide-modal-content table th {
+    background: #fff3ec;
+    color: #333;
+    font-weight: 700;
+    text-transform: uppercase;
+    font-size: 12px;
+    letter-spacing: .03em;
+}
+
+.tvt-sizeguide-modal-content table td,
+.tvt-sizeguide-modal-content table th {
+    border: 1px solid #e2e2e2;
+    padding: 10px 14px;
+    text-align: center;
+}
+
+.tvt-sizeguide-modal-content table tbody tr:nth-child(even) {
+    background: #fafafa;
+}
+
+.tvt-sizeguide-modal-content table tbody tr:hover {
+    background: #fff3ec;
+}

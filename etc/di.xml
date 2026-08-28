@@ -1,0 +1,29 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
+
+    <!--
+        Admin grid data source (view/adminhtml/ui_component/tvt_sizeguide_guide_listing.xml).
+        Same 3-layer fix used in TVTCommerce_AdminAuditLog/etc/di.xml and TVTCommerce_TopBar/
+        etc/di.xml — see either for the full explanation. Summary: the plain DataProvider
+        virtualType below has no "collection" argument (DataProvider has none; it would be
+        silently ignored), and the real registration happens via the global CollectionFactory's
+        "collections" array, pointing at a dedicated Grid\Collection (SearchResultInterface +
+        Document item type), not the real entity Collection.
+    -->
+    <virtualType name="TVTCommerce_SizeGuide_GuideDataProvider" type="Magento\Framework\View\Element\UiComponent\DataProvider\DataProvider"/>
+
+    <type name="Magento\Framework\View\Element\UiComponent\DataProvider\CollectionFactory">
+        <arguments>
+            <argument name="collections" xsi:type="array">
+                <item name="tvt_sizeguide_guide_listing_data_source" xsi:type="string">TVTCommerce\SizeGuide\Model\ResourceModel\Guide\Grid\Collection</item>
+            </argument>
+        </arguments>
+    </type>
+    <virtualType name="TVTCommerce\SizeGuide\Model\ResourceModel\Guide\Grid\Collection" type="Magento\Framework\View\Element\UiComponent\DataProvider\SearchResult">
+        <arguments>
+            <argument name="mainTable" xsi:type="string">tvt_sizeguide</argument>
+            <argument name="resourceModel" xsi:type="string">TVTCommerce\SizeGuide\Model\ResourceModel\Guide</argument>
+        </arguments>
+    </virtualType>
+</config>

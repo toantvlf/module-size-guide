@@ -1,0 +1,21 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:Module/etc/module.xsd">
+    <module name="TVTCommerce_SizeGuide" setup_version="1.0.0">
+        <sequence>
+            <module name="Magento_Backend"/>
+            <module name="Magento_Config"/>
+            <module name="Magento_Store"/>
+            <module name="Magento_Ui"/>
+            <!-- Hard dependency: category assignment (etc/db_schema.xml foreign key) and the
+                 storefront resolver (Block/Product/SizeGuideLink.php reads
+                 Magento\Catalog\Model\Product::getCategoryIds()) both need Magento_Catalog. It
+                 ships in every Magento installation, so this is not a soft/optional dependency. -->
+            <module name="Magento_Catalog"/>
+            <!-- Hard dependency: Block/Adminhtml/Guide/Edit/Form.php uses Magento_Cms's
+                 Wysiwyg\Config service to power the Content WYSIWYG field. Magento_Cms ships in
+                 every Magento installation. -->
+            <module name="Magento_Cms"/>
+        </sequence>
+    </module>
+</config>

@@ -1,0 +1,25 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Backend:etc/menu.xsd">
+    <menu>
+        <add id="TVTCommerce_SizeGuide::root_menu"
+             title="Size Guide"
+             module="TVTCommerce_SizeGuide"
+             sortOrder="68"
+             resource="TVTCommerce_SizeGuide::root"/>
+        <add id="TVTCommerce_SizeGuide::guide"
+             title="Size Guides"
+             module="TVTCommerce_SizeGuide"
+             sortOrder="10"
+             parent="TVTCommerce_SizeGuide::root_menu"
+             action="tvt_sizeguide/guide/index"
+             resource="TVTCommerce_SizeGuide::guide"/>
+        <add id="TVTCommerce_SizeGuide::config_link"
+             title="Settings"
+             module="TVTCommerce_SizeGuide"
+             sortOrder="20"
+             parent="TVTCommerce_SizeGuide::root_menu"
+             action="adminhtml/system_config/edit/section/tvtcommerce_sizeguide"
+             resource="TVTCommerce_SizeGuide::config"/>
+    </menu>
+</config>
